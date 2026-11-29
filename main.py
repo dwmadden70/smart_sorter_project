@@ -443,7 +443,8 @@ def run_benchmark_comparison(title, dataset, standard_key_fn=None):
     smart_result = smart_sort(dataset, explain=True)
     smart_sec = time.perf_counter() - t1
 
-    assert len(baseline_result) == len(smart_result)
+    if not len(baseline_result) == len(smart_result):
+        raise AssertionError()
 
     print("\n  [Visual Speed Comparison]")
     render_bar_chart("Standard sorted()", baseline_sec, "smart_sort()", smart_sec)
